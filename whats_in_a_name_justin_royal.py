@@ -5,9 +5,9 @@
 │Name: Justin                                                               │
 |Course: CS2                                                                |
 |Date: 9/29/2026                                                            |
-│Log: Finished project                                                      |
+│Log: Release 1.0                                                           |
 |Bugs: None                                                                 │
-│Bonus: Functions 3, Consonant frequency subtotals and 13, Build a menu     │                                                             
+│Bonus: Functions 3, Consonant count subtotals and 13, Build a menu     │                                                             
 │Description: String functions including reversing strings,                 |
 |            counting vowels/consonants, extracting name components,        |
 |            shuffling characters, checking palindromes/hyphens/initials.   |
@@ -47,24 +47,21 @@ def count_vowels(name):                                                         
     return count                                                                   #return the total count of vowels
 
                                                                                   
-def get_consonant_frequency(name):                                                 #counts the frequency of consonants in the name string
-    """Calculates the frequency of each consonant in the given string.
+def get_consonant_frequency(name):                                                 #counts the number of consonants in the name string
+    """Calculates the number of consonants in the given string.
 
     Args:
         name (str): The name or string to analyze.
 
     Returns:
-        dict: A dictionary containing consonants as keys and their frequencies as integer values.
+        int: The total count of consonants in the string.
     """
     consonants = "bcdfghjklmnpqrstvwxyz"                                           #define consonants
-    frequency = {}                                                                 #initialize an empty to store consonant frequencies
-    for char in name.lower():                                                      #iterate through each character in the name string - converted to lowercase
-        if char in consonants:                                                     #if the character is a consonant                         
-            if char in frequency:                                                  #if the consonant is already in the frequency
-                frequency[char] += 1                                               #increment the frequency count for that consonant
-            else:                                                                  #if the consonant is not in the frequency
-                frequency[char] = 1                                                #initialize the frequency count for that consonant                                           
-    return frequency                                                               #return the key containing consonant frequencies
+    count = 0                                                                      #initialize consonant count                                                             
+    for char in name.lower():                                                      #iterate through each character in the name string converted to lowercase
+        if char in consonants:                                                     #if the character is a consonant
+            count += 1                                                             #increment the consonant count
+    return count                                                                   #return the total count of consonants                                                         
 
 
 def get_first_name(name):                                                          #returns the first name from the full name string
@@ -109,7 +106,7 @@ def get_middle_name(name):                                                      
         name (str): The full name string.
 
     Returns:
-        str: The middle name(s), or an empty string if no middle name exists.
+        str: The middle name/s, or an empty string if no middle name exists.
     """
     parts = name.split()                                                           #split the name string into parts based on spaces
     if len(parts) > 2:                                                             #if there are more than two parts there is a middle name
@@ -125,7 +122,7 @@ def lastname_hyphenated(name):                                                  
         name (str): The full name string.
 
     Returns:
-        bool: True if the last name contains a hyphen, False otherwise.
+        boolean: True if the last name contains a hyphen, False otherwise.
     """
     parts = name.split()                                                           #split the name string into parts based on spaces
     if len(parts) > 1:                                                             #if there is more than one part there is a last name                                           
@@ -164,20 +161,21 @@ def make_uppercase(name):                                                       
     return uppercase                                                               #return the uppercase name string
 
 
-def randomize_name_array(char_list):                                               #randomizes the order of characters in the name string                           
-    """Randomly shuffles the elements in a list of characters.
+def randomize_name_array(name):                                                     #randomizes the order of characters in the name string                           
+    """Randomly shuffles the list of characters.
 
     Args:
-        char_list (list): A list of characters to be randomized.
+        name (str): The name string to randomize.
 
     Returns:
-        list: The randomized list of characters.
+        str: The randomized name string.
     """
-    random.shuffle(char_list)                                                      #shuffle the characters in the list randomly
-    return char_list                                                               #return the randomized list of characters
+    char_list = list(name)                                                          #convert the name string into a list of characters                     
+    random.shuffle(char_list)                                                       #shuffle the list of characters randomly                          
+    return "".join(char_list)                                                       #join the shuffled list of characters back into a string and return it
 
 
-def is_firstname_palindrome(name):                                                 #checks if the first name is a palindrome
+def is_firstname_palindrome(name):                                                  #checks if the first name is a palindrome
     """Checks if the first name extracted from a name string is a palindrome.
 
     Args:
@@ -248,9 +246,7 @@ def main_menu():                                                                
         elif choice == "9":                                                        #if the user selects option 9
             print("Uppercase:", make_uppercase(user_name))                         #display the name string in uppercase
         elif choice == "10":                                                       #if the user selects option 10
-            char_list = list(user_name)                                            #convert the name string into a list of characters
-            scrambled = randomize_name_array(char_list)                            #randomize the order of characters in the list
-            print("Scrambled letters:", scrambled)                                 #display the randomized list of characters
+            print("Scrambled letters:", randomize_name_array(user_name))           #display the randomized list of characters
         elif choice == "11":                                                       #if the user selects option 11
             print("Is first name palindrome?:", is_firstname_palindrome(user_name))#display if the first name is a palindrome
         elif choice == "12":                                                       #if the user selects option 12
@@ -262,5 +258,4 @@ def main_menu():                                                                
             print("Invalid option, try again.")                                    #display an error message and prompt the user to try again
 
 
-if __name__ == "__main__":
-    main_menu()                                                                    #call the main function to start the program
+main_menu()                                                                        #call the main function to start the program
